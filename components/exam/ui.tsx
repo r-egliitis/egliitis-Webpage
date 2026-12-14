@@ -11,10 +11,24 @@ import { cn } from "@/lib/utils";
 export const pick = (text: Bi, language: Language) => text[language] || text.en;
 
 /** The shared EN/LV choice (same setting as the public site). */
-export function LangToggle() {
+export function LangToggle({ compact = false }: { compact?: boolean }) {
   const { language, setLanguage } = useLanguage();
+  if (compact) {
+    // One 44px button showing the current language; tap to switch.
+    const next = language === "en" ? "lv" : "en";
+    return (
+      <button
+        type="button"
+        onClick={() => setLanguage(next)}
+        aria-label={`Question language: ${language === "en" ? "English" : "Latvian"}. Switch to ${next === "en" ? "English" : "Latvian"}`}
+        className="h-11 min-w-11 rounded-full border border-line px-2 font-mono text-sm uppercase transition-colors hover:bg-fg/[0.05]"
+      >
+        {language}
+      </button>
+    );
+  }
   return (
-    <div role="group" aria-label="Question language" className="flex rounded-full border border-line p-0.5">
+    <div role="group" aria-label="Question language" className="flex rounded-full border border-line">
       {(["en", "lv"] as const).map((lang) => (
         <button
           key={lang}
@@ -22,7 +36,7 @@ export function LangToggle() {
           aria-pressed={language === lang}
           onClick={() => setLanguage(lang)}
           className={cn(
-            "h-10 min-w-11 rounded-full px-3 font-mono text-sm uppercase transition-colors",
+            "h-11 min-w-11 rounded-full px-3 font-mono text-sm uppercase transition-colors",
             language === lang ? "bg-fg text-surface" : "text-muted hover:text-fg",
           )}
         >
@@ -44,14 +58,14 @@ export function ExamBar({ current }: { current?: (typeof links)[number]["href"] 
   const { pending } = useExamProgress();
   return (
     <div className="flex items-center justify-between gap-2">
-      <nav aria-label="Exam prep" className="-ml-2 flex min-w-0 overflow-x-auto">
+      <nav aria-label="Exam prep" className="-ml-2 flex min-w-0 overflow-x-auto [scrollbar-width:none]">
         {links.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
             aria-current={current === href ? "page" : undefined}
             className={cn(
-              "flex h-11 shrink-0 items-center rounded-full px-3 text-[0.9375rem] transition-colors",
+              "flex h-11 shrink-0 items-center rounded-full px-2.5 text-[0.9375rem] transition-colors",
               current === href ? "bg-fg/[0.07] font-medium text-fg" : "text-muted hover:text-fg",
             )}
           >
@@ -65,7 +79,7 @@ export function ExamBar({ current }: { current?: (typeof links)[number]["href"] 
             ↻{pending}
           </span>
         )}
-        <LangToggle />
+        <LangToggle compact />
       </div>
     </div>
   );
