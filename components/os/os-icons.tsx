@@ -55,3 +55,13 @@ export function ProjectsIcon(props: SVGProps<SVGSVGElement>) {
     </Icon>
   );
 }
+
+export function ExamIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M3 9l9-4 9 4-9 4z" />
+      <path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11" />
+      <path d="M21 9v5" />
+    </Icon>
+  );
+}
