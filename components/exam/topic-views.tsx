@@ -100,7 +100,7 @@ export function WorkedView({ topic }: { topic: Topic }) {
             <span className="mt-0.5 font-mono text-sm text-muted">{i + 1}.</span>
             <div className="min-w-0 flex-1">
               <p className="text-base font-semibold leading-relaxed">{step.do}</p>
-              <p className="mt-1 text-base leading-relaxed text-muted">{step.why}</p>
+              {step.why && <p className="mt-1 text-base leading-relaxed text-muted">{step.why}</p>}
             </div>
           </li>
         ))}
