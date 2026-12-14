@@ -35,6 +35,12 @@ export function ExamHome({ rows }: { rows: TopicRow[] }) {
           </span>
         </div>
         <ProgressBar done={overall.correct} total={overall.total} label="Overall exam progress" />
+        <Link
+          href="/os/exam/history"
+          className="mt-3 inline-flex h-11 items-center rounded-full border border-line px-4 text-base transition-colors hover:bg-fg/[0.05]"
+        >
+          Answer history →
+        </Link>
       </div>
 
       {tiers.map((tier) => (

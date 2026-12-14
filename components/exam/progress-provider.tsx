@@ -42,6 +42,8 @@ function toLatest(queue: AttemptInput[]): Latest {
 type ProgressValue = {
   /** null until the server's results arrive. Local answers show either way. */
   latest: Latest | null;
+  /** Answers not yet confirmed by the server (this device only). */
+  queued: AttemptInput[];
   pending: number;
   record: (itemId: string, kind: AttemptKind, correct: boolean) => void;
 };
@@ -51,9 +53,17 @@ const ProgressContext = createContext<ProgressValue | null>(null);
 export function ExamProgressProvider({ initial, children }: { initial: Promise<Latest>; children: ReactNode }) {
   const [server, setServer] = useState<Latest | null>(null);
   const [local, setLocal] = useState<Latest>({});
-  const [pending, setPending] = useState(0);
+  const [queued, setQueued] = useState<AttemptInput[]>([]);
   const memoryQueue = useRef<AttemptInput[]>([]);
   const flushing = useRef(false);
+  const again = useRef(false);
+
+  // Stored queue plus rows only in memory (when storage is blocked).
+  const unsent = useCallback(() => {
+    const stored = readQueue();
+    const ids = new Set(stored.map((row) => row.id));
+    return [...stored, ...memoryQueue.current.filter((row) => !ids.has(row.id))];
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -67,34 +77,38 @@ export function ExamProgressProvider({ initial, children }: { initial: Promise<L
   }, [initial]);
 
   const flush = useCallback(async () => {
-    if (flushing.current) return;
-    const stored = readQueue();
-    const ids = new Set(stored.map((row) => row.id));
-    const batch = [...stored, ...memoryQueue.current.filter((row) => !ids.has(row.id))].slice(0, 200);
-    if (batch.length === 0) return;
+    // One send at a time; an answer given mid-send triggers another round.
+    if (flushing.current) {
+      again.current = true;
+      return;
+    }
     flushing.current = true;
     try {
-      const result = await recordAttempts(batch);
-      if (result.ok) {
+      for (;;) {
+        again.current = false;
+        const batch = unsent().slice(0, 200);
+        if (batch.length === 0) break;
+        const result = await recordAttempts(batch);
+        if (!result.ok) break;
         const sent = new Set(batch.map((row) => row.id));
         memoryQueue.current = memoryQueue.current.filter((row) => !sent.has(row.id));
-        const rest = readQueue().filter((row) => !sent.has(row.id));
-        writeQueue(rest);
-        setPending(Math.max(rest.length, memoryQueue.current.length));
+        writeQueue(readQueue().filter((row) => !sent.has(row.id)));
+        setQueued(unsent());
+        if (!again.current && unsent().length === 0) break;
       }
     } catch {
       // Offline or the request failed; the queue keeps the rows for later.
     } finally {
       flushing.current = false;
     }
-  }, []);
+  }, [unsent]);
 
   useEffect(() => {
     // Answers queued on an earlier visit count right away.
     const queued = readQueue();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser storage
     setLocal((current) => ({ ...toLatest(queued), ...current }));
-    setPending(queued.length);
+    setQueued(queued);
     flush();
 
     const retry = () => {
@@ -115,12 +129,11 @@ export function ExamProgressProvider({ initial, children }: { initial: Promise<L
       const row: AttemptInput = { id: crypto.randomUUID(), itemId, kind, correct, at: new Date().toISOString() };
       setLocal((current) => ({ ...current, [itemId]: { correct, at: row.at } }));
       memoryQueue.current.push(row);
-      const queue = [...readQueue(), row];
-      writeQueue(queue);
-      setPending(queue.length);
+      writeQueue([...readQueue(), row]);
+      setQueued(unsent());
       flush();
     },
-    [flush],
+    [flush, unsent],
   );
 
   const latest = useMemo(() => {
@@ -132,7 +145,7 @@ export function ExamProgressProvider({ initial, children }: { initial: Promise<L
     return merged;
   }, [server, local]);
 
-  const value = useMemo(() => ({ latest, pending, record }), [latest, pending, record]);
+  const value = useMemo(() => ({ latest, queued, pending: queued.length, record }), [latest, queued, record]);
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 

@@ -57,3 +57,19 @@ export function allTurns(): TurnRef[] {
     topic.your_turn.map((item, i) => ({ ...item, itemId: turnId(topic.id, i), topicId: topic.id, topicTitle: topic.title })),
   );
 }
+
+export type ItemInfo = { topicId: string; topicTitle: Topic["title"]; q: Topic["title"]; label: string };
+
+/** What an item_id refers to, for the attempt history. */
+export function itemIndex(): Record<string, ItemInfo> {
+  const index: Record<string, ItemInfo> = {};
+  for (const topic of TOPICS) {
+    topic.mcq.forEach((q) => {
+      index[q.id] = { topicId: topic.id, topicTitle: topic.title, q: q.q, label: q.src };
+    });
+    topic.your_turn.forEach((item, i) => {
+      index[turnId(topic.id, i)] = { topicId: topic.id, topicTitle: topic.title, q: item.q, label: `Your turn ${i + 1}` };
+    });
+  }
+  return index;
+}
