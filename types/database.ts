@@ -152,6 +152,7 @@ export type Database = {
       daylog_pauses: TableDef<DaylogPauseRow, "day_id">;
       push_subscriptions: TableDef<PushSubscriptionRow, "endpoint" | "p256dh" | "auth">;
       notification_log: TableDef<NotificationLogRow, "user_id" | "kind" | "dedupe_key" | "title" | "body" | "url">;
+      exam_attempts: TableDef<ExamAttemptRow, "item_id" | "kind" | "correct">;
     };
     Views: { [_ in never]: never };
     Functions: {
@@ -170,6 +171,16 @@ type TableDef<Row, Required extends keyof Row> = {
   Insert: Partial<Row> & Pick<Row, Required>;
   Update: Partial<Row>;
   Relationships: [];
+};
+
+type ExamAttemptRow = {
+  id: string;
+  user_id: string;
+  course: string;
+  item_id: string;
+  kind: "mcq" | "turn";
+  correct: boolean;
+  created_at: string;
 };
 
 export type DaylogStatus = "scheduled" | "active" | "ended" | "missed";
