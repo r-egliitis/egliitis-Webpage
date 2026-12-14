@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Exam-prep content is read with fs at runtime too, so ship the JSON files.
+  outputFileTracingIncludes: {
+    "/os/exam": ["./content/exam-prep/*.json"],
+    "/os/exam/**": ["./content/exam-prep/*.json"],
+  },
   // The Day Log service worker must never be cached, or updates won't reach phones.
   async headers() {
     return [

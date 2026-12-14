@@ -1,0 +1,2634 @@
+{
+ "course": "SBUEK_178",
+ "version": "tier1-2026-12-13",
+ "schema": 1,
+ "topics": [
+  {
+   "id": "m-sets",
+   "tier": 1,
+   "area": "math",
+   "minutes": 25,
+   "title": {
+    "en": "Sets: ∩, ∪, difference, counting",
+    "lv": "Kopas: šķēlums, apvienojums, starpība, skaitīšana"
+   },
+   "exam": "Practice Test Q1–Q2. Pure rule-application: 2–4 points you can bank in 20 minutes of study.",
+   "explain": [
+    "A set (kopa) is just a list of distinct things, e.g. the customers who bought product A. The number of elements is written |A|.",
+    "Intersection A ∩ B (šķēlums) = elements in BOTH sets. Think 'AND'. Customers who bought A and B.",
+    "Union A ∪ B (apvienojums) = elements in AT LEAST ONE set. Think 'OR'. Anyone who bought A, or B, or both.",
+    "Difference A − B (starpība) = elements in A that are NOT in B. 'Only A'. Order matters: A − B ≠ B − A.",
+    "Complement Aᶜ or ∼A (papildinājums) = everything in the universe (universālkopa) that is not in A.",
+    "The one counting formula: when you add |A| + |B|, the people in both get counted twice, so subtract them once."
+   ],
+   "formulas": [
+    "|A ∪ B| = |A| + |B| − |A ∩ B|",
+    "|A − B| = |A| − |A ∩ B|   (only A)",
+    "exactly one = |A ∪ B| − |A ∩ B|",
+    "neither = total − |A ∪ B|"
+   ],
+   "terms": [
+    [
+     "set",
+     "kopa"
+    ],
+    [
+     "element",
+     "elements"
+    ],
+    [
+     "intersection",
+     "šķēlums"
+    ],
+    [
+     "union",
+     "apvienojums"
+    ],
+    [
+     "difference",
+     "starpība"
+    ],
+    [
+     "complement",
+     "papildinājums"
+    ],
+    [
+     "universal set",
+     "universālkopa"
+    ],
+    [
+     "empty set ∅",
+     "tukšā kopa"
+    ],
+    [
+     "subset",
+     "apakškopa"
+    ],
+    [
+     "at least one",
+     "vismaz viens"
+    ]
+   ],
+   "traps": [
+    "'At least one' = union (85 in the worked example). 'Exactly one' = union minus both (65). The test puts BOTH numbers in the options.",
+    "Adding |A| + |B| without subtracting the overlap (105) is the most common wrong answer.",
+    "A − B and B − A are different sets."
+   ],
+   "worked": {
+    "q": {
+     "en": "A company has 60 customers using product A, 45 using product B, and 20 using both. How many customers use at least one product?",
+     "lv": "Uzņēmumam ir 60 klienti, kuri lieto produktu A, 45 – produktu B, un 20 – abus produktus. Cik klientu lieto vismaz vienu produktu?"
+    },
+    "steps": [
+     {
+      "do": "Translate words to symbols: |A| = 60, |B| = 45, |A ∩ B| = 20. 'At least one' = |A ∪ B|.",
+      "why": "Every set question is easy once you know which symbol is being asked for."
+     },
+     {
+      "do": "|A ∪ B| = 60 + 45 − 20",
+      "why": "The 20 'both' customers are inside the 60 AND inside the 45, so plain addition counts them twice."
+     },
+     {
+      "do": "= 85",
+      "why": "Sanity check: the answer must be ≥ the bigger set (60) and ≤ the sum (105)."
+     },
+     {
+      "do": "Bonus: only A = 60 − 20 = 40, only B = 45 − 20 = 25, exactly one = 40 + 25 = 65.",
+      "why": "Draw two overlapping circles and fill the middle (20) first, then the outer parts."
+     }
+    ],
+    "ans": "85 (answer A)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "|A| = 14, |B| = 11, |A ∩ B| = 6. Find |A ∪ B| and |A − B|.",
+      "lv": "|A| = 14, |B| = 11, |A ∩ B| = 6. Aprēķināt |A ∪ B| un |A − B|."
+     },
+     "steps": [
+      "|A ∪ B| = 14 + 11 − 6 = 19",
+      "|A − B| = 14 − 6 = 8"
+     ],
+     "ans": "|A ∪ B| = 19, |A − B| = 8"
+    },
+    {
+     "q": {
+      "en": "A = {a, b, c, d, e, f}, B = {a, g, h, f, i}. Find A ∪ B, A ∩ B, A − B, B − A.",
+      "lv": "A = {a, b, c, d, e, f}, B = {a, g, h, f, i}. Aprēķināt A ∪ B, A ∩ B, A − B, B − A."
+     },
+     "steps": [
+      "Common elements: a and f → A ∩ B = {a, f}",
+      "Everything once: A ∪ B = {a, b, c, d, e, f, g, h, i}",
+      "In A, remove a and f: A − B = {b, c, d, e}",
+      "In B, remove a and f: B − A = {g, h, i}"
+     ],
+     "ans": "A ∪ B = {a,b,c,d,e,f,g,h,i}; A ∩ B = {a,f}; A − B = {b,c,d,e}; B − A = {g,h,i}"
+    },
+    {
+     "q": {
+      "en": "100 students were surveyed: 70 drink coffee, 50 drink tea, 30 drink both. How many drink neither?",
+      "lv": "Aptaujāti 100 studenti: 70 dzer kafiju, 50 – tēju, 30 – abus. Cik nedzer ne vienu, ne otru?"
+     },
+     "steps": [
+      "At least one: 70 + 50 − 30 = 90",
+      "Neither: 100 − 90 = 10"
+     ],
+     "ans": "10"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "pt1",
+     "src": "Practice Test Q1",
+     "q": {
+      "en": "If A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, what is A ∩ B?",
+      "lv": "Ja A = {1, 2, 3, 4} un B = {3, 4, 5, 6}, kāda ir kopa A ∩ B?"
+     },
+     "opts": [
+      {
+       "en": "{1, 2, 5, 6}",
+       "lv": "{1, 2, 5, 6}"
+      },
+      {
+       "en": "{1, 2, 3, 4, 5, 6}",
+       "lv": "{1, 2, 3, 4, 5, 6}"
+      },
+      {
+       "en": "{3, 4}",
+       "lv": "{3, 4}"
+      },
+      {
+       "en": "{5, 6}",
+       "lv": "{5, 6}"
+      }
+     ],
+     "a": 2,
+     "why": "∩ = in both. Only 3 and 4 appear in both sets. {1,2,3,4,5,6} is the union, {1,2,5,6} is everything except the overlap."
+    },
+    {
+     "id": "pt2",
+     "src": "Practice Test Q2",
+     "q": {
+      "en": "60 customers use product A, 45 use product B, 20 use both. How many use at least one product?",
+      "lv": "60 klienti lieto produktu A, 45 – produktu B, 20 – abus. Cik klientu lieto vismaz vienu produktu?"
+     },
+     "opts": [
+      {
+       "en": "85",
+       "lv": "85"
+      },
+      {
+       "en": "105",
+       "lv": "105"
+      },
+      {
+       "en": "125",
+       "lv": "125"
+      },
+      {
+       "en": "65",
+       "lv": "65"
+      }
+     ],
+     "a": 0,
+     "why": "60 + 45 − 20 = 85. 105 forgets to subtract the overlap; 65 is 'exactly one'."
+    },
+    {
+     "id": "s-own1",
+     "src": "Extra",
+     "q": {
+      "en": "A = {1, 2, 3, 4, 5, 6}, B = {4, 5, 6, 7, 8}. What is A − B?",
+      "lv": "A = {1, 2, 3, 4, 5, 6}, B = {4, 5, 6, 7, 8}. Kāda ir kopa A − B?"
+     },
+     "opts": [
+      {
+       "en": "{7, 8}",
+       "lv": "{7, 8}"
+      },
+      {
+       "en": "{1, 2, 3}",
+       "lv": "{1, 2, 3}"
+      },
+      {
+       "en": "{4, 5, 6}",
+       "lv": "{4, 5, 6}"
+      },
+      {
+       "en": "{1, 2, 3, 7, 8}",
+       "lv": "{1, 2, 3, 7, 8}"
+      }
+     ],
+     "a": 1,
+     "why": "Take A and remove anything that is also in B (4, 5, 6). {7,8} would be B − A."
+    },
+    {
+     "id": "s-own2",
+     "src": "Extra",
+     "q": {
+      "en": "|A| = 30, |B| = 25, |A ∪ B| = 45. What is |A ∩ B|?",
+      "lv": "|A| = 30, |B| = 25, |A ∪ B| = 45. Cik ir |A ∩ B|?"
+     },
+     "opts": [
+      {
+       "en": "10",
+       "lv": "10"
+      },
+      {
+       "en": "55",
+       "lv": "55"
+      },
+      {
+       "en": "5",
+       "lv": "5"
+      },
+      {
+       "en": "15",
+       "lv": "15"
+      }
+     ],
+     "a": 0,
+     "why": "Rearrange the formula: |A ∩ B| = |A| + |B| − |A ∪ B| = 30 + 25 − 45 = 10."
+    },
+    {
+     "id": "s-own3",
+     "src": "Extra",
+     "q": {
+      "en": "Which statement is always true?",
+      "lv": "Kurš apgalvojums vienmēr ir patiess?"
+     },
+     "opts": [
+      {
+       "en": "A ∩ B contains A ∪ B",
+       "lv": "A ∩ B satur A ∪ B"
+      },
+      {
+       "en": "A ∩ B is a subset of A ∪ B",
+       "lv": "A ∩ B ir A ∪ B apakškopa"
+      },
+      {
+       "en": "A − B = B − A",
+       "lv": "A − B = B − A"
+      },
+      {
+       "en": "|A ∪ B| = |A| + |B|",
+       "lv": "|A ∪ B| = |A| + |B|"
+      }
+     ],
+     "a": 1,
+     "why": "Anything in both sets is certainly in at least one, so the intersection sits inside the union."
+    }
+   ],
+   "cards": [
+    {
+     "f": "A ∩ B",
+     "b": "Intersection / šķēlums: elements in BOTH. 'AND'."
+    },
+    {
+     "f": "A ∪ B",
+     "b": "Union / apvienojums: elements in AT LEAST ONE. 'OR'."
+    },
+    {
+     "f": "A − B",
+     "b": "Difference / starpība: in A but NOT in B ('only A')."
+    },
+    {
+     "f": "|A ∪ B| = ?",
+     "b": "|A| + |B| − |A ∩ B|"
+    },
+    {
+     "f": "'exactly one' (tieši viens)",
+     "b": "|A ∪ B| − |A ∩ B|"
+    },
+    {
+     "f": "Aᶜ / ∼A",
+     "b": "Complement / papildinājums: everything not in A."
+    }
+   ]
+  },
+  {
+   "id": "m-graphs",
+   "tier": 1,
+   "area": "math",
+   "minutes": 15,
+   "title": {
+    "en": "Graphs: vertices, edges, degrees",
+    "lv": "Grafi: virsotnes, šķautnes, pakāpes"
+   },
+   "exam": "Practice Test Q6. One rule (sum of degrees = 2 × edges) answers most graph MC questions.",
+   "explain": [
+    "A graph (grafs) is dots connected by lines: dots are vertices (virsotnes), lines are edges (šķautnes). Example: people (vertices) and friendships (edges), or cities and roads.",
+    "Undirected graph (neorientēts grafs): edges have no direction (a friendship). Directed graph (orientēts grafs): edges are arrows (A follows B on Instagram).",
+    "Degree of a vertex (virsotnes pakāpe) = how many edges touch it. A person's degree = their number of friends.",
+    "Handshake rule: every edge has two ends, so each edge adds 1 to the degree of TWO vertices. That's why the sum of all degrees is always exactly 2 × the number of edges.",
+    "Consequence: the sum of degrees is always even, so a list of degrees with an odd total cannot be a graph."
+   ],
+   "formulas": [
+    "Σ deg(v) = 2 · |E|",
+    "|E| = Σ deg(v) / 2",
+    "number of vertices with odd degree is always even"
+   ],
+   "terms": [
+    [
+     "graph",
+     "grafs"
+    ],
+    [
+     "vertex / vertices",
+     "virsotne / virsotnes"
+    ],
+    [
+     "edge",
+     "šķautne"
+    ],
+    [
+     "degree",
+     "pakāpe"
+    ],
+    [
+     "directed",
+     "orientēts"
+    ],
+    [
+     "undirected",
+     "neorientēts"
+    ],
+    [
+     "path",
+     "ceļš"
+    ],
+    [
+     "cycle",
+     "cikls"
+    ],
+    [
+     "adjacency matrix",
+     "saistības (blakusības) matrica"
+    ]
+   ],
+   "traps": [
+    "The answer is 2 × edges, NOT the number of edges (12) and NOT vertices × edges (96).",
+    "The number of vertices does not matter for the degree sum."
+   ],
+   "worked": {
+    "q": {
+     "en": "An undirected graph has 8 vertices and 12 edges. What is the sum of all vertex degrees?",
+     "lv": "Neorientētam grafam ir 8 virsotnes un 12 šķautnes. Kāda ir visu virsotņu pakāpju summa?"
+    },
+    "steps": [
+     {
+      "do": "Recall: Σ deg = 2 · |E|",
+      "why": "Each edge has two endpoints and adds 1 to each endpoint's degree."
+     },
+     {
+      "do": "Σ deg = 2 · 12 = 24",
+      "why": "The 8 vertices are a distractor: they don't change the total."
+     }
+    ],
+    "ans": "24 (answer A)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "Graph: V = {A,B,C,D,E,F}, E = {(A,B),(B,C),(C,D),(D,A),(D,E),(E,F)}. Find each vertex's degree and check the rule. Which vertices have degree 1?",
+      "lv": "Grafs: V = {A,B,C,D,E,F}, E = {(A,B),(B,C),(C,D),(D,A),(D,E),(E,F)}. Atrast katras virsotnes pakāpi un pārbaudīt likumu. Kurām virsotnēm pakāpe ir 1?"
+     },
+     "steps": [
+      "Count how often each letter appears in the edge list: A 2, B 2, C 2, D 3, E 2, F 1",
+      "Sum = 12; edges = 6; 2 · 6 = 12 ✓",
+      "Degree 1: only F"
+     ],
+     "ans": "A2 B2 C2 D3 E2 F1; sum 12 = 2·6; F has degree 1"
+    },
+    {
+     "q": {
+      "en": "A graph has 6 vertices, each of degree 3. How many edges does it have?",
+      "lv": "Grafam ir 6 virsotnes, katras pakāpe ir 3. Cik šķautņu ir grafā?"
+     },
+     "steps": [
+      "Sum of degrees = 6 · 3 = 18",
+      "Edges = 18 / 2 = 9"
+     ],
+     "ans": "9"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "pt6",
+     "src": "Practice Test Q6",
+     "q": {
+      "en": "An undirected graph contains 8 vertices and 12 edges. What is the sum of all vertex degrees?",
+      "lv": "Neorientētam grafam ir 8 virsotnes un 12 šķautnes. Kāda ir visu virsotņu pakāpju summa?"
+     },
+     "opts": [
+      {
+       "en": "24",
+       "lv": "24"
+      },
+      {
+       "en": "12",
+       "lv": "12"
+      },
+      {
+       "en": "20",
+       "lv": "20"
+      },
+      {
+       "en": "96",
+       "lv": "96"
+      }
+     ],
+     "a": 0,
+     "why": "2 × 12 = 24."
+    },
+    {
+     "id": "g-own1",
+     "src": "Extra",
+     "q": {
+      "en": "A graph has 5 vertices, each of degree 4. How many edges?",
+      "lv": "Grafam ir 5 virsotnes, katras pakāpe ir 4. Cik šķautņu?"
+     },
+     "opts": [
+      {
+       "en": "20",
+       "lv": "20"
+      },
+      {
+       "en": "10",
+       "lv": "10"
+      },
+      {
+       "en": "9",
+       "lv": "9"
+      },
+      {
+       "en": "5",
+       "lv": "5"
+      }
+     ],
+     "a": 1,
+     "why": "Σ deg = 20, edges = 20/2 = 10."
+    },
+    {
+     "id": "g-own2",
+     "src": "Extra",
+     "q": {
+      "en": "Which list of degrees is impossible for an undirected graph?",
+      "lv": "Kurš pakāpju saraksts nav iespējams neorientētam grafam?"
+     },
+     "opts": [
+      {
+       "en": "2, 2, 2",
+       "lv": "2, 2, 2"
+      },
+      {
+       "en": "3, 3, 2, 2",
+       "lv": "3, 3, 2, 2"
+      },
+      {
+       "en": "3, 2, 2, 2",
+       "lv": "3, 2, 2, 2"
+      },
+      {
+       "en": "1, 1",
+       "lv": "1, 1"
+      }
+     ],
+     "a": 2,
+     "why": "3+2+2+2 = 9 is odd. The sum of degrees must equal 2 × edges, so it must be even."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Sum of all degrees",
+     "b": "= 2 × number of edges (pakāpju summa = 2 × šķautņu skaits)"
+    },
+    {
+     "f": "Degree (pakāpe)",
+     "b": "Number of edges touching a vertex"
+    },
+    {
+     "f": "virsotne / šķautne",
+     "b": "vertex / edge"
+    },
+    {
+     "f": "orientēts vs neorientēts grafs",
+     "b": "directed (arrows) vs undirected (plain lines)"
+    }
+   ]
+  },
+  {
+   "id": "m-matrices",
+   "tier": 1,
+   "area": "math",
+   "minutes": 30,
+   "title": {
+    "en": "Matrices: size, adding, multiplying",
+    "lv": "Matricas: izmērs, saskaitīšana, reizināšana"
+   },
+   "exam": "Practice Test Q3 (product size). Also the base for determinants and the 'find X' tasks from seminar 4.",
+   "explain": [
+    "A matrix (matrica) is a table of numbers. Size m × n = rows × columns (rindas × kolonnas). Always rows first.",
+    "Business picture: rows = shops, columns = products, numbers = units sold.",
+    "Adding / subtracting: only same-size matrices, element by element. Multiplying by a number (e.g. 2A): multiply every element.",
+    "Transpose Aᵀ (transponētā matrica): rows become columns. A 2 × 5 matrix becomes 5 × 2.",
+    "Matrix × matrix (AB): possible only if columns of A = rows of B (the 'inner' numbers match). The result has the 'outer' numbers: (m × n)(n × p) = m × p.",
+    "Each element of AB = row of A 'dot' column of B: multiply pairwise and add. In general AB ≠ BA."
+   ],
+   "formulas": [
+    "(m × n) · (n × p) = (m × p)   inner numbers must match",
+    "(AB)ᵢⱼ = row i of A · column j of B",
+    "A ± B: same size, element by element",
+    "Identity I: AI = IA = A"
+   ],
+   "terms": [
+    [
+     "matrix",
+     "matrica"
+    ],
+    [
+     "row",
+     "rinda"
+    ],
+    [
+     "column",
+     "kolonna (stabiņš)"
+    ],
+    [
+     "size / dimension",
+     "izmērs"
+    ],
+    [
+     "transpose",
+     "transponētā matrica"
+    ],
+    [
+     "identity matrix",
+     "vienības matrica"
+    ],
+    [
+     "square matrix",
+     "kvadrātiska matrica"
+    ],
+    [
+     "element",
+     "elements"
+    ]
+   ],
+   "traps": [
+    "3×2 times 2×4 is 3×4. The options include 2×2 (inner numbers) and 4×3 (reversed).",
+    "Don't multiply matrices element by element. It's row × column.",
+    "AB and BA are usually different, and one of them may not even exist."
+   ],
+   "worked": {
+    "q": {
+     "en": "A = [[1, 1], [0, 1]], B = [[2, 0], [1, 1]]. Is AB defined? Find AB.",
+     "lv": "A = [[1, 1], [0, 1]], B = [[2, 0], [1, 1]]. Vai AB eksistē? Aprēķināt AB."
+    },
+    "steps": [
+     {
+      "do": "Sizes: (2 × 2)(2 × 2) → inner 2 = 2 ✓, result 2 × 2.",
+      "why": "Always check the size first. It also tells you the answer's shape."
+     },
+     {
+      "do": "Top-left = row 1 of A · column 1 of B = 1·2 + 1·1 = 3",
+      "why": "Row (1, 1) times column (2, 1): multiply pairs, then add."
+     },
+     {
+      "do": "Top-right = row 1 · column 2 = 1·0 + 1·1 = 1",
+      "why": "Same row, next column."
+     },
+     {
+      "do": "Bottom-left = row 2 · column 1 = 0·2 + 1·1 = 1",
+      "why": ""
+     },
+     {
+      "do": "Bottom-right = row 2 · column 2 = 0·0 + 1·1 = 1",
+      "why": ""
+     }
+    ],
+    "ans": "AB = [[3, 1], [1, 1]]"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "Same A and B. Find BA and compare with AB.",
+      "lv": "Tās pašas A un B. Aprēķināt BA un salīdzināt ar AB."
+     },
+     "steps": [
+      "Row 1 of B (2,0) · col 1 of A (1,0) = 2; · col 2 (1,1) = 2",
+      "Row 2 of B (1,1) · col 1 (1,0) = 1; · col 2 (1,1) = 2"
+     ],
+     "ans": "BA = [[2, 2], [1, 2]] ≠ AB"
+    },
+    {
+     "q": {
+      "en": "A = [[1,1],[0,1]], B = [[2,0],[1,1]], C = [[5,3],[4,2]]. Find 2A + 3B − C.",
+      "lv": "A = [[1,1],[0,1]], B = [[2,0],[1,1]], C = [[5,3],[4,2]]. Aprēķināt 2A + 3B − C."
+     },
+     "steps": [
+      "2A = [[2,2],[0,2]]",
+      "3B = [[6,0],[3,3]]",
+      "2A + 3B = [[8,2],[3,5]]",
+      "minus C: [[8−5, 2−3],[3−4, 5−2]]"
+     ],
+     "ans": "[[3, −1], [−1, 3]]"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "pt3",
+     "src": "Practice Test Q3",
+     "q": {
+      "en": "Matrix A has dimensions 3 × 2 and matrix B has dimensions 2 × 4. What are the dimensions of AB?",
+      "lv": "Matricas A izmērs ir 3 × 2, bet matricas B izmērs ir 2 × 4. Kāds ir matricas AB izmērs?"
+     },
+     "opts": [
+      {
+       "en": "2 × 2",
+       "lv": "2 × 2"
+      },
+      {
+       "en": "3 × 4",
+       "lv": "3 × 4"
+      },
+      {
+       "en": "4 × 3",
+       "lv": "4 × 3"
+      },
+      {
+       "en": "3 × 2",
+       "lv": "3 × 2"
+      }
+     ],
+     "a": 1,
+     "why": "Inner numbers (2 and 2) match and disappear; outer numbers give 3 × 4."
+    },
+    {
+     "id": "mx-own1",
+     "src": "Extra",
+     "q": {
+      "en": "A is 2 × 3 and B is 2 × 3. Which product exists?",
+      "lv": "A ir 2 × 3 un B ir 2 × 3. Kurš reizinājums eksistē?"
+     },
+     "opts": [
+      {
+       "en": "AB",
+       "lv": "AB"
+      },
+      {
+       "en": "BA",
+       "lv": "BA"
+      },
+      {
+       "en": "ABᵀ",
+       "lv": "ABᵀ"
+      },
+      {
+       "en": "None of these",
+       "lv": "Neviens no šiem"
+      }
+     ],
+     "a": 2,
+     "why": "Bᵀ is 3 × 2, so (2 × 3)(3 × 2) works → 2 × 2. AB and BA have inner numbers 3 and 2, which don't match."
+    },
+    {
+     "id": "mx-own2",
+     "src": "Extra",
+     "q": {
+      "en": "A = [[1, 2], [3, 4]], B = [[0, 1], [1, 0]]. What is the top-left element of AB?",
+      "lv": "A = [[1, 2], [3, 4]], B = [[0, 1], [1, 0]]. Kāds ir AB elements augšējā kreisajā stūrī?"
+     },
+     "opts": [
+      {
+       "en": "0",
+       "lv": "0"
+      },
+      {
+       "en": "1",
+       "lv": "1"
+      },
+      {
+       "en": "2",
+       "lv": "2"
+      },
+      {
+       "en": "3",
+       "lv": "3"
+      }
+     ],
+     "a": 2,
+     "why": "Row 1 of A (1, 2) · column 1 of B (0, 1) = 1·0 + 2·1 = 2."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Size m × n",
+     "b": "rows × columns (rindas × kolonnas)"
+    },
+    {
+     "f": "(m × n)(n × p) = ?",
+     "b": "m × p; inner numbers must be equal"
+    },
+    {
+     "f": "Aᵀ",
+     "b": "Transpose / transponētā: rows ↔ columns"
+    },
+    {
+     "f": "AB = BA?",
+     "b": "Usually NOT. Order matters."
+    }
+   ]
+  },
+  {
+   "id": "m-det",
+   "tier": 1,
+   "area": "math",
+   "minutes": 25,
+   "title": {
+    "en": "2×2 determinant and when an inverse exists",
+    "lv": "2×2 determinants un inversās matricas eksistence"
+   },
+   "exam": "Practice Test Q4–Q5: two MC points from one formula. The 3×3 'find k' task (Q16) is Tier 3.",
+   "explain": [
+    "The determinant (determinants) is one number calculated from a square matrix. For 2 × 2: main diagonal product minus the other diagonal product.",
+    "Why care: if det = 0, the matrix squashes information and can't be 'undone', so it has no inverse (singulāra matrica). If det ≠ 0, an inverse exists.",
+    "Business link: a system of 2 equations (e.g. 2 products, 2 constraints) has exactly one solution only when det ≠ 0.",
+    "Inverse of 2 × 2: swap a and d, change the signs of b and c, divide everything by det."
+   ],
+   "formulas": [
+    "A = [[a, b], [c, d]] → det A = ad − bc",
+    "A⁻¹ exists ⇔ det A ≠ 0",
+    "A⁻¹ = (1 / det A) · [[d, −b], [−c, a]]"
+   ],
+   "terms": [
+    [
+     "determinant",
+     "determinants"
+    ],
+    [
+     "inverse matrix",
+     "inversā matrica"
+    ],
+    [
+     "square matrix",
+     "kvadrātiska matrica"
+    ],
+    [
+     "singular (det = 0)",
+     "singulāra / deģenerēta matrica"
+    ],
+    [
+     "main diagonal",
+     "galvenā diagonāle"
+    ]
+   ],
+   "traps": [
+    "ad − bc, not ad + bc (gives 22 in Q4) and not bc − ad (gives −2).",
+    "det > 0 is NOT required for an inverse. Negative is fine; only 0 is the problem."
+   ],
+   "worked": {
+    "q": {
+     "en": "A = [[4, 2], [5, 3]]. Find det A and A⁻¹.",
+     "lv": "A = [[4, 2], [5, 3]]. Aprēķināt det A un A⁻¹."
+    },
+    "steps": [
+     {
+      "do": "a = 4, b = 2, c = 5, d = 3",
+      "why": "Label first. Most mistakes are sign or position mistakes."
+     },
+     {
+      "do": "det A = 4·3 − 2·5 = 12 − 10 = 2",
+      "why": "Main diagonal (↘) minus the other diagonal (↙)."
+     },
+     {
+      "do": "det ≠ 0 → inverse exists",
+      "why": "This is exactly Practice Test Q5."
+     },
+     {
+      "do": "A⁻¹ = (1/2) · [[3, −2], [−5, 4]] = [[1.5, −1], [−2.5, 2]]",
+      "why": "Swap 4 ↔ 3, negate 2 and 5, divide by det = 2."
+     },
+     {
+      "do": "Check: A·A⁻¹ = [[4·1.5 + 2·(−2.5), 4·(−1) + 2·2], [5·1.5 + 3·(−2.5), 5·(−1) + 3·2]] = [[1, 0], [0, 1]] ✓",
+      "why": "Multiplying back to I proves the answer. Use it whenever you have time."
+     }
+    ],
+    "ans": "det A = 2; A⁻¹ = [[1.5, −1], [−2.5, 2]]"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "B = [[2, 0], [1, 1]]. Find det B and B⁻¹.",
+      "lv": "B = [[2, 0], [1, 1]]. Aprēķināt det B un B⁻¹."
+     },
+     "steps": [
+      "det B = 2·1 − 0·1 = 2",
+      "B⁻¹ = (1/2)·[[1, 0], [−1, 2]]"
+     ],
+     "ans": "det B = 2; B⁻¹ = [[0.5, 0], [−0.5, 1]]"
+    },
+    {
+     "q": {
+      "en": "Does [[6, 4], [3, 2]] have an inverse?",
+      "lv": "Vai matricai [[6, 4], [3, 2]] eksistē inversā matrica?"
+     },
+     "steps": [
+      "det = 6·2 − 4·3 = 12 − 12 = 0"
+     ],
+     "ans": "No: det = 0 (the second row is half the first)"
+    },
+    {
+     "q": {
+      "en": "Find k so that det [[k, 2], [3, 4]] = 10.",
+      "lv": "Atrast k, lai det [[k, 2], [3, 4]] = 10."
+     },
+     "steps": [
+      "det = 4k − 6",
+      "4k − 6 = 10 → 4k = 16"
+     ],
+     "ans": "k = 4"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "pt4",
+     "src": "Practice Test Q4",
+     "q": {
+      "en": "Calculate the determinant of A = [[4, 2], [5, 3]].",
+      "lv": "Aprēķināt matricas A = [[4, 2], [5, 3]] determinantu."
+     },
+     "opts": [
+      {
+       "en": "22",
+       "lv": "22"
+      },
+      {
+       "en": "−2",
+       "lv": "−2"
+      },
+      {
+       "en": "2",
+       "lv": "2"
+      },
+      {
+       "en": "10",
+       "lv": "10"
+      }
+     ],
+     "a": 2,
+     "why": "4·3 − 2·5 = 2."
+    },
+    {
+     "id": "pt5",
+     "src": "Practice Test Q5",
+     "q": {
+      "en": "Under which condition does a square matrix A have an inverse?",
+      "lv": "Kādam nosacījumam kvadrātiskai matricai A eksistē inversā matrica?"
+     },
+     "opts": [
+      {
+       "en": "det(A) = 0",
+       "lv": "det(A) = 0"
+      },
+      {
+       "en": "det(A) > 0 only",
+       "lv": "tikai det(A) > 0"
+      },
+      {
+       "en": "A = Aᵀ",
+       "lv": "A = Aᵀ"
+      },
+      {
+       "en": "det(A) ≠ 0",
+       "lv": "det(A) ≠ 0"
+      }
+     ],
+     "a": 3,
+     "why": "Any non-zero determinant works, negative included."
+    },
+    {
+     "id": "d-own1",
+     "src": "Extra",
+     "q": {
+      "en": "det [[3, −1], [2, 5]] = ?",
+      "lv": "det [[3, −1], [2, 5]] = ?"
+     },
+     "opts": [
+      {
+       "en": "13",
+       "lv": "13"
+      },
+      {
+       "en": "17",
+       "lv": "17"
+      },
+      {
+       "en": "−17",
+       "lv": "−17"
+      },
+      {
+       "en": "15",
+       "lv": "15"
+      }
+     ],
+     "a": 1,
+     "why": "3·5 − (−1)·2 = 15 + 2 = 17. Watch the double minus."
+    },
+    {
+     "id": "d-own2",
+     "src": "Extra",
+     "q": {
+      "en": "Which matrix has NO inverse?",
+      "lv": "Kurai matricai NAV inversās matricas?"
+     },
+     "opts": [
+      {
+       "en": "[[1, 2], [3, 4]]",
+       "lv": "[[1, 2], [3, 4]]"
+      },
+      {
+       "en": "[[2, 4], [1, 2]]",
+       "lv": "[[2, 4], [1, 2]]"
+      },
+      {
+       "en": "[[0, 1], [1, 0]]",
+       "lv": "[[0, 1], [1, 0]]"
+      },
+      {
+       "en": "[[5, 0], [0, −1]]",
+       "lv": "[[5, 0], [0, −1]]"
+      }
+     ],
+     "a": 1,
+     "why": "2·2 − 4·1 = 0. The others give −2, −1 and −5: all non-zero, so invertible."
+    }
+   ],
+   "cards": [
+    {
+     "f": "det [[a, b], [c, d]]",
+     "b": "ad − bc"
+    },
+    {
+     "f": "Inverse exists when…",
+     "b": "det ≠ 0 (any sign)"
+    },
+    {
+     "f": "A⁻¹ for 2×2",
+     "b": "(1/det)·[[d, −b], [−c, a]]"
+    },
+    {
+     "f": "inversā matrica",
+     "b": "inverse matrix"
+    }
+   ]
+  },
+  {
+   "id": "m-deriv",
+   "tier": 1,
+   "area": "math",
+   "minutes": 35,
+   "title": {
+    "en": "Derivatives: power rule",
+    "lv": "Atvasinājumi: pakāpes likums"
+   },
+   "exam": "Practice Test Q9, and every later topic (min/max, MC, partial derivatives) builds on it. Highest-value math skill.",
+   "explain": [
+    "The derivative (atvasinājums) f′(x) tells you how fast f changes when x moves a tiny bit: the slope of the curve at that point.",
+    "Business meaning: if TC(Q) is total cost, then TC′(Q) is marginal cost (robežizmaksas), the extra cost of one more unit. Same for revenue → marginal revenue.",
+    "Power rule: bring the exponent down in front, then reduce the exponent by 1. x³ → 3x², x → 1, a constant → 0 (a constant doesn't change).",
+    "Numbers in front stay: (5x²)′ = 5·2x = 10x. Sums: differentiate term by term.",
+    "Roots and fractions: rewrite as powers first. √x = x^(1/2), 1/x = x^(−1), 1/x² = x^(−2)."
+   ],
+   "formulas": [
+    "(C)′ = 0",
+    "(xⁿ)′ = n·xⁿ⁻¹",
+    "(c·u)′ = c·u′",
+    "(u ± v)′ = u′ ± v′",
+    "√x = x^(1/2) → (√x)′ = 1/(2√x)",
+    "1/x = x^(−1) → (1/x)′ = −1/x²"
+   ],
+   "terms": [
+    [
+     "derivative",
+     "atvasinājums"
+    ],
+    [
+     "differentiate",
+     "atvasināt"
+    ],
+    [
+     "slope",
+     "slīpums"
+    ],
+    [
+     "rate of change",
+     "izmaiņu ātrums"
+    ],
+    [
+     "marginal cost",
+     "robežizmaksas"
+    ],
+    [
+     "marginal revenue",
+     "robežieņēmumi"
+    ],
+    [
+     "constant",
+     "konstante"
+    ]
+   ],
+   "traps": [
+    "The constant term disappears (−10 → 0), it doesn't stay (option D in Q9).",
+    "Multiply by the OLD exponent, then subtract 1: 5x² → 10x, not 5x."
+   ],
+   "worked": {
+    "q": {
+     "en": "Find the derivative of f(x) = 4x³ − 5x² + 7x − 10.",
+     "lv": "Atrast funkcijas f(x) = 4x³ − 5x² + 7x − 10 atvasinājumu."
+    },
+    "steps": [
+     {
+      "do": "4x³ → 4·3x² = 12x²",
+      "why": "Exponent 3 comes down, multiplies the 4; new exponent 2."
+     },
+     {
+      "do": "−5x² → −5·2x = −10x",
+      "why": "Keep the sign; exponent 2 → 1."
+     },
+     {
+      "do": "7x → 7",
+      "why": "x = x¹, so 1·x⁰ = 1, times 7."
+     },
+     {
+      "do": "−10 → 0",
+      "why": "Constants don't change, so their rate of change is 0."
+     },
+     {
+      "do": "f′(x) = 12x² − 10x + 7",
+      "why": "Sum rule: put the pieces back together."
+     }
+    ],
+    "ans": "12x² − 10x + 7 (answer B)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "y = 2x⁴ − 5x³ + 5x² − 5x + 9. Find y′.",
+      "lv": "y = 2x⁴ − 5x³ + 5x² − 5x + 9. Atrast y′."
+     },
+     "steps": [
+      "2x⁴ → 8x³",
+      "−5x³ → −15x²",
+      "5x² → 10x",
+      "−5x → −5",
+      "9 → 0"
+     ],
+     "ans": "y′ = 8x³ − 15x² + 10x − 5"
+    },
+    {
+     "q": {
+      "en": "Total cost TC(Q) = 0.5Q² + 20Q + 300. Find marginal cost MC(Q) and its value at Q = 40.",
+      "lv": "Kopējās izmaksas TC(Q) = 0,5Q² + 20Q + 300. Atrast robežizmaksas MC(Q) un to vērtību, ja Q = 40."
+     },
+     "steps": [
+      "MC = TC′ = 0.5·2Q + 20 + 0 = Q + 20",
+      "MC(40) = 40 + 20 = 60"
+     ],
+     "ans": "MC = Q + 20; MC(40) = 60 (the 41st unit costs about €60 extra)"
+    },
+    {
+     "q": {
+      "en": "y = 3/x + √x. Find y′.",
+      "lv": "y = 3/x + √x. Atrast y′."
+     },
+     "steps": [
+      "Rewrite: y = 3x⁻¹ + x^(1/2)",
+      "3x⁻¹ → 3·(−1)x⁻² = −3x⁻²",
+      "x^(1/2) → (1/2)x^(−1/2)"
+     ],
+     "ans": "y′ = −3/x² + 1/(2√x)"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "pt9",
+     "src": "Practice Test Q9",
+     "q": {
+      "en": "Find the derivative of f(x) = 4x³ − 5x² + 7x − 10.",
+      "lv": "Atrast funkcijas f(x) = 4x³ − 5x² + 7x − 10 atvasinājumu."
+     },
+     "opts": [
+      {
+       "en": "12x² − 5x + 7",
+       "lv": "12x² − 5x + 7"
+      },
+      {
+       "en": "12x² − 10x + 7",
+       "lv": "12x² − 10x + 7"
+      },
+      {
+       "en": "4x² − 10x + 7",
+       "lv": "4x² − 10x + 7"
+      },
+      {
+       "en": "12x² − 10x − 10",
+       "lv": "12x² − 10x − 10"
+      }
+     ],
+     "a": 1,
+     "why": "Term by term: 12x² − 10x + 7; the constant vanishes."
+    },
+    {
+     "id": "dv-own1",
+     "src": "Extra",
+     "q": {
+      "en": "f(x) = x⁵ − 3x + 8. f′(x) = ?",
+      "lv": "f(x) = x⁵ − 3x + 8. f′(x) = ?"
+     },
+     "opts": [
+      {
+       "en": "5x⁴ − 3",
+       "lv": "5x⁴ − 3"
+      },
+      {
+       "en": "5x⁴ − 3 + 8",
+       "lv": "5x⁴ − 3 + 8"
+      },
+      {
+       "en": "x⁴ − 3",
+       "lv": "x⁴ − 3"
+      },
+      {
+       "en": "5x⁶ − 3",
+       "lv": "5x⁶ − 3"
+      }
+     ],
+     "a": 0,
+     "why": "x⁵ → 5x⁴, −3x → −3, 8 → 0."
+    },
+    {
+     "id": "dv-own2",
+     "src": "Extra",
+     "q": {
+      "en": "TC(Q) = 200 + 10Q + Q². What is marginal cost at Q = 5?",
+      "lv": "TC(Q) = 200 + 10Q + Q². Cik ir robežizmaksas, ja Q = 5?"
+     },
+     "opts": [
+      {
+       "en": "20",
+       "lv": "20"
+      },
+      {
+       "en": "275",
+       "lv": "275"
+      },
+      {
+       "en": "15",
+       "lv": "15"
+      },
+      {
+       "en": "10",
+       "lv": "10"
+      }
+     ],
+     "a": 0,
+     "why": "MC = TC′ = 10 + 2Q = 10 + 10 = 20. 275 is TC itself, not MC."
+    },
+    {
+     "id": "dv-own3",
+     "src": "Extra",
+     "q": {
+      "en": "f(x) = 6√x. f′(x) = ?",
+      "lv": "f(x) = 6√x. f′(x) = ?"
+     },
+     "opts": [
+      {
+       "en": "3/√x",
+       "lv": "3/√x"
+      },
+      {
+       "en": "6/√x",
+       "lv": "6/√x"
+      },
+      {
+       "en": "12√x",
+       "lv": "12√x"
+      },
+      {
+       "en": "3√x",
+       "lv": "3√x"
+      }
+     ],
+     "a": 0,
+     "why": "6x^(1/2) → 6·(1/2)x^(−1/2) = 3/√x."
+    }
+   ],
+   "cards": [
+    {
+     "f": "(xⁿ)′",
+     "b": "n·xⁿ⁻¹"
+    },
+    {
+     "f": "(constant)′",
+     "b": "0"
+    },
+    {
+     "f": "(√x)′",
+     "b": "1/(2√x)"
+    },
+    {
+     "f": "(1/x)′",
+     "b": "−1/x²"
+    },
+    {
+     "f": "Marginal cost from TC",
+     "b": "MC = TC′(Q) (robežizmaksas = kopējo izmaksu atvasinājums)"
+    },
+    {
+     "f": "atvasinājums",
+     "b": "derivative: slope / rate of change"
+    }
+   ]
+  },
+  {
+   "id": "m-integ",
+   "tier": 1,
+   "area": "math",
+   "minutes": 35,
+   "title": {
+    "en": "Integrals: power rule, definite integrals",
+    "lv": "Integrāļi: pakāpes likums, noteiktais integrālis"
+   },
+   "exam": "Practice Test Q14–Q15 directly, and it's the base of the area task (Q17, Tier 3).",
+   "explain": [
+    "Integration (integrēšana) is the derivative backwards: you know the rate (e.g. marginal cost) and want the total.",
+    "Indefinite integral (nenoteiktais integrālis) ∫f(x)dx: raise the exponent by 1, then divide by the new exponent. Always add + C, because constants vanish when you differentiate, so we don't know which constant was there.",
+    "Definite integral (noteiktais integrālis) ∫ₐᵇ f(x)dx: find the antiderivative F, then compute F(b) − F(a). The result is a number (no C). For f ≥ 0 it's the area under the curve between a and b.",
+    "Self-check that always works: differentiate your answer, and you must get back the original function."
+   ],
+   "formulas": [
+    "∫xⁿ dx = xⁿ⁺¹/(n+1) + C   (n ≠ −1)",
+    "∫c dx = cx + C",
+    "∫(c·f) dx = c·∫f dx",
+    "∫ₐᵇ f(x)dx = F(b) − F(a)",
+    "∫(1/x)dx = ln|x| + C"
+   ],
+   "terms": [
+    [
+     "integral",
+     "integrālis"
+    ],
+    [
+     "indefinite integral",
+     "nenoteiktais integrālis"
+    ],
+    [
+     "definite integral",
+     "noteiktais integrālis"
+    ],
+    [
+     "antiderivative",
+     "primitīvā funkcija"
+    ],
+    [
+     "constant of integration",
+     "integrēšanas konstante"
+    ],
+    [
+     "limits of integration",
+     "integrēšanas robežas"
+    ],
+    [
+     "area",
+     "laukums"
+    ]
+   ],
+   "traps": [
+    "Divide by the NEW exponent: ∫6x² = 6x³/3 = 2x³, not 6x³ (option C).",
+    "Integrating is not differentiating: 12x − 4 (option B) is the derivative.",
+    "Definite integral: top limit minus bottom limit, F(b) − F(a), and no + C."
+   ],
+   "worked": {
+    "q": {
+     "en": "(a) ∫(6x² − 4x + 3)dx   (b) ∫₁³ 2x dx",
+     "lv": "(a) ∫(6x² − 4x + 3)dx   (b) ∫₁³ 2x dx"
+    },
+    "steps": [
+     {
+      "do": "6x² → 6·x³/3 = 2x³",
+      "why": "Exponent 2 → 3, divide by 3."
+     },
+     {
+      "do": "−4x → −4·x²/2 = −2x²",
+      "why": "x = x¹ → x²/2."
+     },
+     {
+      "do": "3 → 3x",
+      "why": "A constant integrates to constant · x."
+     },
+     {
+      "do": "(a) = 2x³ − 2x² + 3x + C",
+      "why": "Check: (2x³ − 2x² + 3x)′ = 6x² − 4x + 3 ✓"
+     },
+     {
+      "do": "(b) Antiderivative of 2x is x²",
+      "why": "2·x²/2 = x²."
+     },
+     {
+      "do": "F(3) − F(1) = 9 − 1 = 8",
+      "why": "Top limit minus bottom limit."
+     }
+    ],
+    "ans": "(a) 2x³ − 2x² + 3x + C (answer A); (b) 8 (answer B)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "∫(x⁴ − x)dx",
+      "lv": "∫(x⁴ − x)dx"
+     },
+     "steps": [
+      "x⁴ → x⁵/5",
+      "−x → −x²/2",
+      "+ C"
+     ],
+     "ans": "x⁵/5 − x²/2 + C"
+    },
+    {
+     "q": {
+      "en": "∫₀² 3x² dx",
+      "lv": "∫₀² 3x² dx"
+     },
+     "steps": [
+      "Antiderivative: x³",
+      "2³ − 0³ = 8"
+     ],
+     "ans": "8"
+    },
+    {
+     "q": {
+      "en": "∫₋₂⁰ (x + 1)² dx  (hint: expand the bracket first)",
+      "lv": "∫₋₂⁰ (x + 1)² dx  (padoms: vispirms atver iekavas)"
+     },
+     "steps": [
+      "(x + 1)² = x² + 2x + 1",
+      "Antiderivative F = x³/3 + x² + x",
+      "F(0) = 0",
+      "F(−2) = −8/3 + 4 − 2 = −2/3",
+      "F(0) − F(−2) = 0 − (−2/3)"
+     ],
+     "ans": "2/3 ≈ 0.67"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "pt14",
+     "src": "Practice Test Q14",
+     "q": {
+      "en": "Evaluate ∫(6x² − 4x + 3)dx.",
+      "lv": "Aprēķināt ∫(6x² − 4x + 3)dx."
+     },
+     "opts": [
+      {
+       "en": "2x³ − 2x² + 3x + C",
+       "lv": "2x³ − 2x² + 3x + C"
+      },
+      {
+       "en": "12x − 4 + C",
+       "lv": "12x − 4 + C"
+      },
+      {
+       "en": "6x³ − 4x² + 3x + C",
+       "lv": "6x³ − 4x² + 3x + C"
+      },
+      {
+       "en": "2x³ − 4x² + C",
+       "lv": "2x³ − 4x² + C"
+      }
+     ],
+     "a": 0,
+     "why": "Raise each exponent by 1, divide by the new one; 3 → 3x."
+    },
+    {
+     "id": "pt15",
+     "src": "Practice Test Q15",
+     "q": {
+      "en": "Evaluate ∫₁³ 2x dx.",
+      "lv": "Aprēķināt ∫₁³ 2x dx."
+     },
+     "opts": [
+      {
+       "en": "9",
+       "lv": "9"
+      },
+      {
+       "en": "8",
+       "lv": "8"
+      },
+      {
+       "en": "6",
+       "lv": "6"
+      },
+      {
+       "en": "4",
+       "lv": "4"
+      }
+     ],
+     "a": 1,
+     "why": "[x²] from 1 to 3 = 9 − 1 = 8. 9 forgets to subtract F(1)."
+    },
+    {
+     "id": "in-own1",
+     "src": "Extra",
+     "q": {
+      "en": "∫5 dx = ?",
+      "lv": "∫5 dx = ?"
+     },
+     "opts": [
+      {
+       "en": "0",
+       "lv": "0"
+      },
+      {
+       "en": "5 + C",
+       "lv": "5 + C"
+      },
+      {
+       "en": "5x + C",
+       "lv": "5x + C"
+      },
+      {
+       "en": "5x²/2 + C",
+       "lv": "5x²/2 + C"
+      }
+     ],
+     "a": 2,
+     "why": "The derivative of 5x is 5, so ∫5dx = 5x + C."
+    },
+    {
+     "id": "in-own2",
+     "src": "Extra",
+     "q": {
+      "en": "∫₀¹ 4x³ dx = ?",
+      "lv": "∫₀¹ 4x³ dx = ?"
+     },
+     "opts": [
+      {
+       "en": "4",
+       "lv": "4"
+      },
+      {
+       "en": "1",
+       "lv": "1"
+      },
+      {
+       "en": "12",
+       "lv": "12"
+      },
+      {
+       "en": "1/4",
+       "lv": "1/4"
+      }
+     ],
+     "a": 1,
+     "why": "Antiderivative x⁴; 1⁴ − 0⁴ = 1."
+    }
+   ],
+   "cards": [
+    {
+     "f": "∫xⁿ dx",
+     "b": "xⁿ⁺¹/(n+1) + C"
+    },
+    {
+     "f": "Why + C?",
+     "b": "Constants vanish when differentiating, so the antiderivative is only known up to a constant."
+    },
+    {
+     "f": "∫ₐᵇ f(x)dx",
+     "b": "F(b) − F(a), a number (no C)"
+    },
+    {
+     "f": "nenoteiktais / noteiktais integrālis",
+     "b": "indefinite / definite integral"
+    },
+    {
+     "f": "Check an integral",
+     "b": "Differentiate the answer and you must get the original function."
+    }
+   ]
+  },
+  {
+   "id": "e-data",
+   "tier": 1,
+   "area": "micro",
+   "minutes": 10,
+   "title": {
+    "en": "Data types: cross-section, time series, panel",
+    "lv": "Datu veidi: šķērsgriezuma dati, laika rinda, paneļdati"
+   },
+   "exam": "Review Part 2, Q1–Q3. The cheapest points in the whole course: one decision rule.",
+   "explain": [
+    "Ask two questions: how many units (firms, people, countries)? How many time points?",
+    "Cross-sectional data (šķērsgriezuma dati): MANY units, ONE moment. A snapshot. E.g. salaries of 500 workers in 2025.",
+    "Time series (laika rinda / laikrindu dati): ONE unit, MANY moments. A film of one thing. E.g. Latvia's monthly inflation 2015–2025.",
+    "Panel data (paneļdati, longitudinal): the SAME many units followed over MANY moments. E.g. the same 14 hotels every quarter for 2 years."
+   ],
+   "formulas": [
+    "many units × 1 time → cross-sectional",
+    "1 unit × many times → time series",
+    "same many units × many times → panel"
+   ],
+   "terms": [
+    [
+     "cross-sectional data",
+     "šķērsgriezuma dati"
+    ],
+    [
+     "time series",
+     "laika rinda (laikrindu dati)"
+    ],
+    [
+     "panel / longitudinal data",
+     "paneļdati"
+    ],
+    [
+     "unit of observation",
+     "novērojuma vienība"
+    ]
+   ],
+   "traps": [
+    "'Weekly for 18 months' about ONE wind plant is a time series, not panel. Panel needs several units.",
+    "One date + several institutions = cross-sectional, even if the date is in the future."
+   ],
+   "worked": {
+    "q": {
+     "en": "Room occupancy at the same 14 hotels is recorded quarterly for two years. What type of data is this?",
+     "lv": "Tajās pašās 14 viesnīcās katru ceturksni divu gadu garumā reģistrē numuru noslodzi. Kāds ir datu veids?"
+    },
+    "steps": [
+     {
+      "do": "Units: 14 hotels → many.",
+      "why": "First question: how many units?"
+     },
+     {
+      "do": "Time: quarterly for 2 years = 8 moments → many.",
+      "why": "Second question: how many time points?"
+     },
+     {
+      "do": "Same units tracked over time → panel data.",
+      "why": "Many × many, the same hotels each time."
+     }
+    ],
+    "ans": "Panel data / paneļdati (answer D)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "A 2025 survey asks 5,000 Latvian households about their income. Data type?",
+      "lv": "2025. gada aptaujā 5000 Latvijas mājsaimniecībām jautā par ienākumiem. Datu veids?"
+     },
+     "steps": [
+      "Many units, one moment"
+     ],
+     "ans": "Cross-sectional"
+    },
+    {
+     "q": {
+      "en": "GDP of all 27 EU countries, yearly from 2010 to 2024. Data type?",
+      "lv": "Visu 27 ES valstu IKP katru gadu no 2010. līdz 2024. gadam. Datu veids?"
+     },
+     "steps": [
+      "Same 27 units, 15 years"
+     ],
+     "ans": "Panel"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "r2-1",
+     "src": "Review Part 2 Q1",
+     "q": {
+      "en": "A wind power plant's output is recorded weekly for 18 months. What type of data is this?",
+      "lv": "Vienas vēja elektrostacijas saražoto elektroenerģiju reģistrē katru nedēļu 18 mēnešus. Kāds ir datu veids?"
+     },
+     "opts": [
+      {
+       "en": "Panel data",
+       "lv": "Paneļdati"
+      },
+      {
+       "en": "Cross-sectional data",
+       "lv": "Šķērsgriezuma dati"
+      },
+      {
+       "en": "Time series data",
+       "lv": "Laika rinda"
+      },
+      {
+       "en": "Not enough information",
+       "lv": "Ar informāciju nepietiek"
+      }
+     ],
+     "a": 2,
+     "why": "One plant, many weeks → time series."
+    },
+    {
+     "id": "r2-2",
+     "src": "Review Part 2 Q2",
+     "q": {
+      "en": "A study compares enrolment at five higher education institutions on 1 September 2026. What type of data is this?",
+      "lv": "Pētījums 2026. gada 1. septembrī salīdzina studējošo skaitu 5 augstskolās. Kāds ir datu veids?"
+     },
+     "opts": [
+      {
+       "en": "Cross-sectional data",
+       "lv": "Šķērsgriezuma dati"
+      },
+      {
+       "en": "Time series data",
+       "lv": "Laika rinda"
+      },
+      {
+       "en": "Panel data",
+       "lv": "Paneļdati"
+      },
+      {
+       "en": "Not enough information",
+       "lv": "Ar informāciju nepietiek"
+      }
+     ],
+     "a": 0,
+     "why": "Five units, one date → cross-sectional."
+    },
+    {
+     "id": "r2-3",
+     "src": "Review Part 2 Q3",
+     "q": {
+      "en": "Room occupancy at the same 14 hotels is recorded quarterly for two years. What type of data is this?",
+      "lv": "Tajās pašās 14 viesnīcās katru ceturksni divu gadu garumā reģistrē numuru noslodzi. Kāds ir datu veids?"
+     },
+     "opts": [
+      {
+       "en": "Cross-sectional data",
+       "lv": "Šķērsgriezuma dati"
+      },
+      {
+       "en": "Time series data",
+       "lv": "Laika rinda"
+      },
+      {
+       "en": "Not enough information",
+       "lv": "Ar informāciju nepietiek"
+      },
+      {
+       "en": "Panel data",
+       "lv": "Paneļdati"
+      }
+     ],
+     "a": 3,
+     "why": "Same 14 hotels × 8 quarters → panel."
+    },
+    {
+     "id": "dt-own1",
+     "src": "Extra",
+     "q": {
+      "en": "Latvia's monthly unemployment rate from 2015 to 2025 is:",
+      "lv": "Latvijas mēneša bezdarba līmenis no 2015. līdz 2025. gadam ir:"
+     },
+     "opts": [
+      {
+       "en": "Time series data",
+       "lv": "Laika rinda"
+      },
+      {
+       "en": "Panel data",
+       "lv": "Paneļdati"
+      },
+      {
+       "en": "Cross-sectional data",
+       "lv": "Šķērsgriezuma dati"
+      },
+      {
+       "en": "Not enough information",
+       "lv": "Ar informāciju nepietiek"
+      }
+     ],
+     "a": 0,
+     "why": "One country (one unit), many months."
+    }
+   ],
+   "cards": [
+    {
+     "f": "šķērsgriezuma dati",
+     "b": "cross-sectional: many units, one moment (snapshot)"
+    },
+    {
+     "f": "laika rinda",
+     "b": "time series: one unit, many moments (film of one thing)"
+    },
+    {
+     "f": "paneļdati",
+     "b": "panel: same many units, many moments"
+    }
+   ]
+  },
+  {
+   "id": "e-demand",
+   "tier": 1,
+   "area": "micro",
+   "minutes": 30,
+   "title": {
+    "en": "Demand: movement along vs shift of the curve",
+    "lv": "Pieprasījums: pārvietošanās pa līkni vs līknes nobīde"
+   },
+   "exam": "Review set Q1–Q6, plus the logic behind most equilibrium questions. Pattern recognition, very learnable.",
+   "explain": [
+    "Demand (pieprasījums) = how much buyers want to buy at each price. The demand curve slopes down: price up → quantity demanded down (law of demand, pieprasījuma likums).",
+    "The golden rule: if the good's OWN price changes → MOVEMENT along the curve (change in quantity demanded, pieprasītā daudzuma izmaiņas). If ANYTHING ELSE changes → the whole curve SHIFTS (change in demand, pieprasījuma izmaiņas).",
+    "Right shift = more demanded at every price. Left shift = less.",
+    "Shifters: income (normal good, normāla prece: income ↑ → right; inferior good, mazvērtīga prece: income ↑ → left); price of a substitute (aizstājējprece) ↑ → right; price of a complement (papildinošā prece) ↑ → left; tastes/fashion; number of buyers (population); expectations of future prices.",
+    "Business example: if a rival gym raises prices (substitute), YOUR gym's demand curve shifts right without you doing anything."
+   ],
+   "formulas": [
+    "own price change → movement along D",
+    "other factor → shift of D",
+    "substitute price ↑ → D right",
+    "complement price ↑ → D left",
+    "income ↑: normal → right, inferior → left"
+   ],
+   "terms": [
+    [
+     "demand",
+     "pieprasījums"
+    ],
+    [
+     "quantity demanded",
+     "pieprasītais daudzums"
+    ],
+    [
+     "demand curve",
+     "pieprasījuma līkne"
+    ],
+    [
+     "shift right / left",
+     "nobīde pa labi / pa kreisi"
+    ],
+    [
+     "movement along the curve",
+     "pārvietošanās pa līkni"
+    ],
+    [
+     "normal good",
+     "normāla prece"
+    ],
+    [
+     "inferior good",
+     "mazvērtīga prece"
+    ],
+    [
+     "substitutes",
+     "aizstājējpreces (savstarpēji aizstājamas)"
+    ],
+    [
+     "complements",
+     "papildinošās preces"
+    ]
+   ],
+   "traps": [
+    "'Price of iced tea falls' → movement, NOT a shift (Q1). The curve doesn't move because of its own price.",
+    "Complements: printer price FALLS → more printers → ink demand shifts RIGHT. Follow the chain, don't guess.",
+    "Inferior good + higher income → demand shifts LEFT."
+   ],
+   "worked": {
+    "q": {
+     "en": "Bus rides and train rides are substitutes. If bus fares rise, what happens to demand for train rides?",
+     "lv": "Braucieni ar autobusu un vilcienu ir savstarpēji aizstājami. Kā mainās pieprasījums pēc braucieniem ar vilcienu, ja autobusa biļetes kļūst dārgākas?"
+    },
+    "steps": [
+     {
+      "do": "Whose price changed? The BUS price, not the train price.",
+      "why": "A different good's price is a shifter for trains, so the train curve shifts."
+     },
+     {
+      "do": "Bus is more expensive → some travellers switch to the train.",
+      "why": "That's what substitutes means: they can replace each other."
+     },
+     {
+      "do": "More train rides wanted at every train price → train demand shifts RIGHT.",
+      "why": ""
+     }
+    ],
+    "ans": "Demand for train rides shifts right (answer D)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "Coffee and sugar are complements. The price of coffee rises sharply. What happens to demand for sugar?",
+      "lv": "Kafija un cukurs ir papildinošas preces. Kafijas cena strauji pieaug. Kā mainās cukura pieprasījums?"
+     },
+     "steps": [
+      "Coffee price ↑ → people buy less coffee (movement on the coffee curve)",
+      "Less coffee → less sugar needed with it",
+      "Sugar's own price didn't change → shift"
+     ],
+     "ans": "Sugar demand shifts left"
+    },
+    {
+     "q": {
+      "en": "A popular influencer recommends a protein bar, and its price stays the same. What happens?",
+      "lv": "Populārs influenceris iesaka proteīna batoniņu; tā cena nemainās. Kas notiek?"
+     },
+     "steps": [
+      "Tastes/preferences changed, not price → shift",
+      "More wanted at every price"
+     ],
+     "ans": "Demand shifts right"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "rd-1",
+     "src": "Review D/S Q1",
+     "q": {
+      "en": "The market price of iced tea falls. What happens to the quantity buyers demand?",
+      "lv": "Ledus tējas tirgus cena samazinās. Kā mainās pircēju pieprasītais daudzums?"
+     },
+     "opts": [
+      {
+       "en": "Demand curve shifts right, quantity increases.",
+       "lv": "Pieprasījuma līkne nobīdās pa labi, un daudzums palielinās."
+      },
+      {
+       "en": "Movement along the demand curve to a higher quantity demanded.",
+       "lv": "Notiek pārvietošanās pa pieprasījuma līkni uz lielāku pieprasīto daudzumu."
+      },
+      {
+       "en": "Demand shifts left, quantity decreases.",
+       "lv": "Pieprasījuma līkne nobīdās pa kreisi, un daudzums samazinās."
+      },
+      {
+       "en": "Movement along the demand curve to a lower quantity demanded.",
+       "lv": "Notiek pārvietošanās pa pieprasījuma līkni uz mazāku pieprasīto daudzumu."
+      }
+     ],
+     "a": 1,
+     "why": "Own price → movement. Lower price → more demanded."
+    },
+    {
+     "id": "rd-2",
+     "src": "Review D/S Q2",
+     "q": {
+      "en": "Bus rides and train rides are substitutes. If bus fares rise, what happens to demand for train rides?",
+      "lv": "Braucieni ar autobusu un vilcienu ir savstarpēji aizstājami. Kā mainās pieprasījums pēc braucieniem ar vilcienu, ja autobusa biļetes kļūst dārgākas?"
+     },
+     "opts": [
+      {
+       "en": "It shifts left.",
+       "lv": "Pieprasījuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "It stays fixed, and quantity demanded falls along the curve.",
+       "lv": "Līkne paliek nemainīga, un pieprasītais daudzums samazinās."
+      },
+      {
+       "en": "It stays fixed, and quantity demanded rises along the curve.",
+       "lv": "Līkne paliek nemainīga, un pieprasītais daudzums palielinās."
+      },
+      {
+       "en": "It shifts right.",
+       "lv": "Pieprasījuma līkne nobīdās pa labi."
+      }
+     ],
+     "a": 3,
+     "why": "A substitute's price rises → people switch → demand shifts right."
+    },
+    {
+     "id": "rd-3",
+     "src": "Review D/S Q3",
+     "q": {
+      "en": "Printers and printer ink are complements. If printer prices fall, what happens to demand for printer ink?",
+      "lv": "Printeri un printeru tinte ir papildinošas preces. Kā mainās pieprasījums pēc printeru tintes, ja printeru cenas samazinās?"
+     },
+     "opts": [
+      {
+       "en": "It shifts right.",
+       "lv": "Pieprasījuma līkne nobīdās pa labi."
+      },
+      {
+       "en": "It shifts left.",
+       "lv": "Pieprasījuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "It stays fixed, and quantity demanded falls along the curve.",
+       "lv": "Līkne paliek nemainīga, un pieprasītais daudzums samazinās."
+      },
+      {
+       "en": "It stays fixed, and quantity demanded rises along the curve.",
+       "lv": "Līkne paliek nemainīga, un pieprasītais daudzums palielinās."
+      }
+     ],
+     "a": 0,
+     "why": "Cheaper printers → more printers sold → more ink needed → ink demand shifts right."
+    },
+    {
+     "id": "rd-4",
+     "src": "Review D/S Q4",
+     "q": {
+      "en": "Fresh berries are a normal good. If household incomes rise, what happens to demand for fresh berries?",
+      "lv": "Svaigas ogas ir normāla prece. Kā mainās pieprasījums pēc svaigām ogām, ja mājsaimniecību ienākumi palielinās?"
+     },
+     "opts": [
+      {
+       "en": "It shifts left.",
+       "lv": "Pieprasījuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "It remains unchanged.",
+       "lv": "Pieprasījums nemainās."
+      },
+      {
+       "en": "It shifts right.",
+       "lv": "Pieprasījuma līkne nobīdās pa labi."
+      },
+      {
+       "en": "It becomes perfectly inelastic.",
+       "lv": "Pieprasījums kļūst pilnīgi neelastīgs."
+      }
+     ],
+     "a": 2,
+     "why": "Normal good: income ↑ → demand ↑ → shift right."
+    },
+    {
+     "id": "rd-5",
+     "src": "Review D/S Q5",
+     "q": {
+      "en": "For a group of consumers, instant noodles are an inferior good. What happens to their demand for instant noodles when their incomes rise?",
+      "lv": "Kādai patērētāju grupai ātri pagatavojamās nūdeles ir mazvērtīga prece. Kā mainās šīs grupas pieprasījums pēc nūdelēm, ja tās ienākumi palielinās?"
+     },
+     "opts": [
+      {
+       "en": "It shifts left.",
+       "lv": "Pieprasījuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "It shifts right.",
+       "lv": "Pieprasījuma līkne nobīdās pa labi."
+      },
+      {
+       "en": "It stays fixed, and quantity demanded rises along the curve.",
+       "lv": "Līkne paliek nemainīga, un pieprasītais daudzums palielinās."
+      },
+      {
+       "en": "It stays fixed, and quantity demanded falls along the curve.",
+       "lv": "Līkne paliek nemainīga, un pieprasītais daudzums samazinās."
+      }
+     ],
+     "a": 0,
+     "why": "Inferior good: richer people buy less of it → shift left."
+    },
+    {
+     "id": "rd-6",
+     "src": "Review D/S Q6",
+     "q": {
+      "en": "A town gains residents, and cycling becomes more fashionable. What is the combined effect on the town's market demand for bicycles?",
+      "lv": "Pilsētā pieaug iedzīvotāju skaits, un braukšana ar velosipēdu kļūst populārāka. Kā abi faktori kopā ietekmē velosipēdu tirgus pieprasījumu?"
+     },
+     "opts": [
+      {
+       "en": "Demand shifts left.",
+       "lv": "Pieprasījuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "The two effects offset one another.",
+       "lv": "Abu faktoru ietekme savstarpēji kompensējas."
+      },
+      {
+       "en": "There is a movement along the existing demand curve.",
+       "lv": "Notiek pārvietošanās pa esošo pieprasījuma līkni."
+      },
+      {
+       "en": "Demand shifts right.",
+       "lv": "Pieprasījuma līkne nobīdās pa labi."
+      }
+     ],
+     "a": 3,
+     "why": "More buyers (right) + better tastes (right) → both push right."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Own price changes →",
+     "b": "movement along the curve (pārvietošanās pa līkni)"
+    },
+    {
+     "f": "Anything else changes →",
+     "b": "the curve shifts (līknes nobīde)"
+    },
+    {
+     "f": "Substitute price ↑",
+     "b": "demand shifts RIGHT"
+    },
+    {
+     "f": "Complement price ↑",
+     "b": "demand shifts LEFT"
+    },
+    {
+     "f": "mazvērtīga prece",
+     "b": "inferior good: income ↑ → demand ↓ (left)"
+    },
+    {
+     "f": "normāla prece",
+     "b": "normal good: income ↑ → demand ↑ (right)"
+    }
+   ]
+  },
+  {
+   "id": "e-supply",
+   "tier": 1,
+   "area": "micro",
+   "minutes": 20,
+   "title": {
+    "en": "Supply: movement vs shift",
+    "lv": "Piedāvājums: pārvietošanās vs nobīde"
+   },
+   "exam": "Review set Q7–Q10 and Q14. Same golden rule as demand, different shifters.",
+   "explain": [
+    "Supply (piedāvājums) = how much sellers want to sell at each price. The curve slopes up: a higher price → more quantity supplied (piedāvātais daudzums).",
+    "Golden rule again: own price → movement along S; anything else → S shifts.",
+    "Supply shifters are mostly about COST: cheaper inputs (resursi) or better technology → produce more at every price → shift RIGHT. Dearer inputs, disasters, taxes → LEFT.",
+    "Number of sellers: firms enter → right; firms leave → left.",
+    "Business example: if the price of coffee beans drops, every café can profitably serve more at each price, so the market supply of coffee shifts right."
+   ],
+   "formulas": [
+    "own price → movement along S",
+    "input cost ↓ / technology ↑ / more firms / subsidy → S right",
+    "input cost ↑ / disaster / fewer firms / tax → S left"
+   ],
+   "terms": [
+    [
+     "supply",
+     "piedāvājums"
+    ],
+    [
+     "quantity supplied",
+     "piedāvātais daudzums"
+    ],
+    [
+     "supply curve",
+     "piedāvājuma līkne"
+    ],
+    [
+     "input / resource",
+     "resurss, izejviela"
+    ],
+    [
+     "production costs",
+     "ražošanas izmaksas"
+    ],
+    [
+     "technology",
+     "tehnoloģija"
+    ],
+    [
+     "producer",
+     "ražotājs"
+    ]
+   ],
+   "traps": [
+    "Higher costs shift supply LEFT (less supplied), even though on the graph it looks 'up'. Think 'less', not 'up'.",
+    "'Market price of bread falls' → bakeries move along their curve to LESS quantity supplied. No shift."
+   ],
+   "worked": {
+    "q": {
+     "en": "The price of wood used in furniture production falls. What happens to the supply of wooden furniture?",
+     "lv": "Samazinās mēbeļu ražošanā izmantotās koksnes cena. Kā mainās koka mēbeļu piedāvājums?"
+    },
+    "steps": [
+     {
+      "do": "Whose price changed? Wood, an INPUT, not furniture itself.",
+      "why": "Not the own price → the curve shifts."
+     },
+     {
+      "do": "Cheaper input → lower cost per chair → more profitable to make more at every price.",
+      "why": "Supply shifters work through cost."
+     },
+     {
+      "do": "Supply shifts RIGHT.",
+      "why": ""
+     }
+    ],
+    "ans": "Supply shifts right (answer C)"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "A new minimum wage raises labour costs for restaurants. What happens to restaurant meal supply?",
+      "lv": "Jauna minimālā alga palielina restorānu darbaspēka izmaksas. Kā mainās restorānu maltīšu piedāvājums?"
+     },
+     "steps": [
+      "Input (labour) cost ↑",
+      "Less profitable at every price"
+     ],
+     "ans": "Supply shifts left"
+    },
+    {
+     "q": {
+      "en": "The price of laptops rises. What do laptop producers do?",
+      "lv": "Klēpjdatoru cena pieaug. Ko dara ražotāji?"
+     },
+     "steps": [
+      "Own price → movement",
+      "Higher price → more supplied"
+     ],
+     "ans": "Movement along the supply curve to a higher quantity supplied"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "rs-7",
+     "src": "Review D/S Q7",
+     "q": {
+      "en": "The market price of bread falls. How do bakeries respond?",
+      "lv": "Maizes tirgus cena samazinās. Kā reaģē maizes ceptuves?"
+     },
+     "opts": [
+      {
+       "en": "They increase quantity supplied.",
+       "lv": "Tās palielina piedāvāto daudzumu."
+      },
+      {
+       "en": "They decrease quantity supplied.",
+       "lv": "Tās samazina piedāvāto daudzumu."
+      },
+      {
+       "en": "They shift supply right.",
+       "lv": "Piedāvājuma līkne nobīdās pa labi."
+      },
+      {
+       "en": "They shift supply left.",
+       "lv": "Piedāvājuma līkne nobīdās pa kreisi."
+      }
+     ],
+     "a": 1,
+     "why": "Own price ↓ → movement down along S → less supplied."
+    },
+    {
+     "id": "rs-8",
+     "src": "Review D/S Q8",
+     "q": {
+      "en": "The price of wood used in furniture production falls. What happens to the supply of wooden furniture?",
+      "lv": "Samazinās mēbeļu ražošanā izmantotās koksnes cena. Kā mainās koka mēbeļu piedāvājums?"
+     },
+     "opts": [
+      {
+       "en": "Supply shifts left.",
+       "lv": "Piedāvājuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "Quantity supplied rises along the existing curve.",
+       "lv": "Notiek pārvietošanās pa esošo līkni uz lielāku piedāvāto daudzumu."
+      },
+      {
+       "en": "Supply shifts right.",
+       "lv": "Piedāvājuma līkne nobīdās pa labi."
+      },
+      {
+       "en": "Quantity supplied falls along the existing curve.",
+       "lv": "Notiek pārvietošanās pa esošo līkni uz mazāku piedāvāto daudzumu."
+      }
+     ],
+     "a": 2,
+     "why": "Cheaper input → shift right."
+    },
+    {
+     "id": "rs-9",
+     "src": "Review D/S Q9",
+     "q": {
+      "en": "A bakery adopts a process that raises output per hour without increasing input use. What happens to its supply curve?",
+      "lv": "Ceptuve ievieš paņēmienu, kas ļauj stundā saražot vairāk, izmantojot tikpat daudz resursu. Kā mainās piedāvājuma līkne?"
+     },
+     "opts": [
+      {
+       "en": "It shifts left.",
+       "lv": "Tā nobīdās pa kreisi."
+      },
+      {
+       "en": "It shifts right.",
+       "lv": "Tā nobīdās pa labi."
+      },
+      {
+       "en": "It stays fixed, and quantity supplied falls.",
+       "lv": "Līkne paliek nemainīga, un piedāvātais daudzums samazinās."
+      },
+      {
+       "en": "It stays fixed, and quantity supplied rises.",
+       "lv": "Līkne paliek nemainīga, un piedāvātais daudzums palielinās."
+      }
+     ],
+     "a": 1,
+     "why": "Better technology → lower cost per unit → shift right."
+    },
+    {
+     "id": "rs-10",
+     "src": "Review D/S Q10",
+     "q": {
+      "en": "Several producers leave a market. How does market supply change?",
+      "lv": "Vairāki ražotāji aiziet no tirgus. Kā mainās tirgus piedāvājums?"
+     },
+     "opts": [
+      {
+       "en": "It shifts left.",
+       "lv": "Piedāvājuma līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "It shifts right.",
+       "lv": "Piedāvājuma līkne nobīdās pa labi."
+      },
+      {
+       "en": "It stays fixed, and quantity supplied rises.",
+       "lv": "Līkne paliek nemainīga, un piedāvātais daudzums palielinās."
+      },
+      {
+       "en": "It stays fixed, and quantity supplied falls.",
+       "lv": "Līkne paliek nemainīga, un piedāvātais daudzums samazinās."
+      }
+     ],
+     "a": 0,
+     "why": "Fewer sellers → less supplied at every price → left."
+    },
+    {
+     "id": "rs-14",
+     "src": "Review D/S Q14",
+     "q": {
+      "en": "A bird flu outbreak forces farmers to cull flocks. If consumers' willingness to buy poultry is unchanged, what happens to the poultry supply curve?",
+      "lv": "Putnu gripas dēļ saimniekiem nākas likvidēt ganāmpulkus. Kā mainās putnu gaļas piedāvājuma līkne, ja patērētāju vēlme pirkt nemainās?"
+     },
+     "opts": [
+      {
+       "en": "It shifts right.",
+       "lv": "Līkne nobīdās pa labi."
+      },
+      {
+       "en": "There is a movement up along it.",
+       "lv": "Notiek pārvietošanās augšup pa līkni."
+      },
+      {
+       "en": "It shifts left.",
+       "lv": "Līkne nobīdās pa kreisi."
+      },
+      {
+       "en": "There is a movement down along it.",
+       "lv": "Notiek pārvietošanās lejup pa līkni."
+      }
+     ],
+     "a": 2,
+     "why": "A disaster reduces what can be produced → shift left."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Input cost ↓ / better technology",
+     "b": "supply shifts RIGHT"
+    },
+    {
+     "f": "Input cost ↑ / disaster / firms leave",
+     "b": "supply shifts LEFT"
+    },
+    {
+     "f": "piedāvātais daudzums",
+     "b": "quantity supplied (a movement along S)"
+    }
+   ]
+  },
+  {
+   "id": "e-equil",
+   "tier": 1,
+   "area": "micro",
+   "minutes": 35,
+   "title": {
+    "en": "Equilibrium, shifts, price ceilings and floors",
+    "lv": "Tirgus līdzsvars, nobīdes, cenu griesti un grīda"
+   },
+   "exam": "Review Q13, Q15–Q19, plus a likely open calculation (solve Qd = Qs). Combines demand + supply.",
+   "explain": [
+    "Equilibrium (tirgus līdzsvars) is where the curves cross: quantity demanded = quantity supplied. That price clears the market.",
+    "Four cases to memorise (draw them once and you'll never forget): D right → P↑ Q↑. D left → P↓ Q↓. S right → P↓ Q↑. S left → P↑ Q↓.",
+    "Price ceiling (cenu griesti / maksimālā cena) is a legal MAXIMUM price. It only matters if it's set BELOW equilibrium; then buyers want more than sellers offer → shortage (deficīts).",
+    "Price floor (cenu grīda / minimālā cena) is a legal MINIMUM. It matters only ABOVE equilibrium; then sellers offer more than buyers want → surplus (pārpalikums). Example: minimum wage in the labour market.",
+    "A ceiling above equilibrium or a floor below it is 'not binding': the market just clears at the normal price.",
+    "Calculating: set Qd = Qs, solve for P, then plug P back into either equation for Q."
+   ],
+   "formulas": [
+    "Equilibrium: Qd(P) = Qs(P)",
+    "D→: P↑Q↑ | D←: P↓Q↓ | S→: P↓Q↑ | S←: P↑Q↓",
+    "Ceiling < P* → shortage = Qd − Qs",
+    "Floor > P* → surplus = Qs − Qd"
+   ],
+   "terms": [
+    [
+     "equilibrium",
+     "līdzsvars"
+    ],
+    [
+     "equilibrium price",
+     "līdzsvara cena"
+    ],
+    [
+     "shortage",
+     "deficīts"
+    ],
+    [
+     "surplus",
+     "pārpalikums"
+    ],
+    [
+     "price ceiling",
+     "cenu griesti, maksimālā cena"
+    ],
+    [
+     "price floor",
+     "cenu grīda, minimālā cena"
+    ],
+    [
+     "binding",
+     "iedarbīgs (saistošs)"
+    ]
+   ],
+   "traps": [
+    "Ceiling ABOVE equilibrium does nothing; the market still clears at the old price (Q18).",
+    "Shortage means Qd > Qs. Check the 'because…' part of the option, as the test puts the right word with the wrong reason (Q17 C).",
+    "Cost increase → supply LEFT → price up, quantity DOWN (not both up)."
+   ],
+   "worked": {
+    "q": {
+     "en": "Qd = 100 − 2P and Qs = 20 + 2P. (a) Find equilibrium P and Q. (b) The government sets a price ceiling of 15. What happens?",
+     "lv": "Qd = 100 − 2P un Qs = 20 + 2P. (a) Atrast līdzsvara cenu un daudzumu. (b) Valdība nosaka maksimālo cenu 15. Kas notiek?"
+    },
+    "steps": [
+     {
+      "do": "Set Qd = Qs: 100 − 2P = 20 + 2P",
+      "why": "Equilibrium means buyers want exactly what sellers offer."
+     },
+     {
+      "do": "80 = 4P → P* = 20",
+      "why": "Move P to one side, numbers to the other."
+     },
+     {
+      "do": "Q* = 100 − 2·20 = 60 (check: 20 + 2·20 = 60 ✓)",
+      "why": "Plug into BOTH equations; if they match, you're right."
+     },
+     {
+      "do": "(b) Ceiling 15 < 20 → binding",
+      "why": "A maximum below equilibrium stops the price rising to 20."
+     },
+     {
+      "do": "At P = 15: Qd = 100 − 30 = 70, Qs = 20 + 30 = 50",
+      "why": "Use the ceiling price in both equations."
+     },
+     {
+      "do": "Shortage = 70 − 50 = 20 units",
+      "why": "Buyers want more than sellers offer → deficīts."
+     }
+    ],
+    "ans": "P* = 20, Q* = 60; with the ceiling of 15: shortage of 20 units"
+   },
+   "your_turn": [
+    {
+     "q": {
+      "en": "Same market (Qd = 100 − 2P, Qs = 20 + 2P). The government sets a price floor of 25. What happens?",
+      "lv": "Tas pats tirgus. Valdība nosaka minimālo cenu 25. Kas notiek?"
+     },
+     "steps": [
+      "25 > 20 → binding",
+      "Qd = 100 − 50 = 50",
+      "Qs = 20 + 50 = 70",
+      "Qs − Qd = 20"
+     ],
+     "ans": "Surplus (pārpalikums) of 20 units"
+    },
+    {
+     "q": {
+      "en": "Qd = 60 − P, Qs = 2P. Find the equilibrium.",
+      "lv": "Qd = 60 − P, Qs = 2P. Atrast līdzsvaru."
+     },
+     "steps": [
+      "60 − P = 2P → 60 = 3P → P = 20",
+      "Q = 2·20 = 40 (check: 60 − 20 = 40 ✓)"
+     ],
+     "ans": "P* = 20, Q* = 40"
+    },
+    {
+     "q": {
+      "en": "A ceiling of 25 is set in the market Qd = 100 − 2P, Qs = 20 + 2P. Effect?",
+      "lv": "Tirgū Qd = 100 − 2P, Qs = 20 + 2P nosaka maksimālo cenu 25. Sekas?"
+     },
+     "steps": [
+      "25 > P* = 20 → the ceiling is above equilibrium",
+      "Not binding"
+     ],
+     "ans": "No effect: the market still clears at P = 20, Q = 60"
+    }
+   ],
+   "mcq": [
+    {
+     "id": "re-13",
+     "src": "Review D/S Q13",
+     "q": {
+      "en": "Feed and energy costs rise for poultry producers. What happens to the equilibrium price and quantity of poultry?",
+      "lv": "Putnu gaļas ražotājiem pieaug barības un enerģijas izmaksas. Kā mainās putnu gaļas līdzsvara cena un daudzums?"
+     },
+     "opts": [
+      {
+       "en": "Price rises and quantity falls.",
+       "lv": "Cena pieaug, un daudzums samazinās."
+      },
+      {
+       "en": "Price falls and quantity rises.",
+       "lv": "Cena samazinās, un daudzums pieaug."
+      },
+      {
+       "en": "Both rise.",
+       "lv": "Gan cena, gan daudzums pieaug."
+      },
+      {
+       "en": "Both fall.",
+       "lv": "Gan cena, gan daudzums samazinās."
+      }
+     ],
+     "a": 0,
+     "why": "Costs ↑ → S left → P↑ Q↓."
+    },
+    {
+     "id": "re-15",
+     "src": "Review D/S Q15",
+     "q": {
+      "en": "Consumers start choosing poultry over pork because they believe poultry is healthier. What happens to the equilibrium price and quantity of poultry?",
+      "lv": "Patērētāji cūkgaļas vietā sāk izvēlēties putnu gaļu, jo uzskata to par veselīgāku. Kā mainās putnu gaļas līdzsvara cena un daudzums?"
+     },
+     "opts": [
+      {
+       "en": "Price falls and quantity rises.",
+       "lv": "Cena samazinās, un daudzums pieaug."
+      },
+      {
+       "en": "Both rise.",
+       "lv": "Gan cena, gan daudzums pieaug."
+      },
+      {
+       "en": "Price rises and quantity falls.",
+       "lv": "Cena pieaug, un daudzums samazinās."
+      },
+      {
+       "en": "Both fall.",
+       "lv": "Gan cena, gan daudzums samazinās."
+      }
+     ],
+     "a": 1,
+     "why": "Tastes → D right → P↑ Q↑."
+    },
+    {
+     "id": "re-16",
+     "src": "Review D/S Q16",
+     "q": {
+      "en": "An invention reduces the cost of producing paint. What happens to the equilibrium price and quantity of paint?",
+      "lv": "Izgudrojums samazina krāsas ražošanas izmaksas. Kā mainās krāsas līdzsvara cena un daudzums?"
+     },
+     "opts": [
+      {
+       "en": "Both rise.",
+       "lv": "Gan cena, gan daudzums pieaug."
+      },
+      {
+       "en": "Price rises and quantity falls.",
+       "lv": "Cena pieaug, un daudzums samazinās."
+      },
+      {
+       "en": "Both fall.",
+       "lv": "Gan cena, gan daudzums samazinās."
+      },
+      {
+       "en": "Price falls and quantity rises.",
+       "lv": "Cena samazinās, un daudzums pieaug."
+      }
+     ],
+     "a": 3,
+     "why": "Costs ↓ → S right → P↓ Q↑."
+    },
+    {
+     "id": "re-17",
+     "src": "Review D/S Q17",
+     "q": {
+      "en": "Milk's equilibrium price is EUR 1.00 per litre. The government sets a price ceiling of EUR 0.80. What results?",
+      "lv": "Piena līdzsvara cena ir 1,00 EUR. Valdība nosaka maksimālo cenu 0,80 EUR. Kādas ir sekas?"
+     },
+     "opts": [
+      {
+       "en": "A surplus, because quantity supplied exceeds quantity demanded.",
+       "lv": "Rodas pārpalikums, jo piedāvātais daudzums pārsniedz pieprasīto."
+      },
+      {
+       "en": "An unchanged equilibrium, because the ceiling is below EUR 1.00.",
+       "lv": "Līdzsvars nemainās, jo maksimālā cena ir zemāka par 1,00 EUR."
+      },
+      {
+       "en": "A shortage, because quantity supplied exceeds quantity demanded.",
+       "lv": "Rodas deficīts, jo piedāvātais daudzums pārsniedz pieprasīto."
+      },
+      {
+       "en": "A shortage, because quantity demanded exceeds quantity supplied.",
+       "lv": "Rodas deficīts, jo pieprasītais daudzums pārsniedz piedāvāto."
+      }
+     ],
+     "a": 3,
+     "why": "Ceiling below equilibrium → binding → Qd > Qs → shortage. C has the right word but the wrong reason."
+    },
+    {
+     "id": "re-18",
+     "src": "Review D/S Q18",
+     "q": {
+      "en": "Milk's equilibrium price is EUR 1.00. The government sets a price ceiling of EUR 1.20. What results?",
+      "lv": "Piena līdzsvara cena ir 1,00 EUR. Valdība nosaka maksimālo cenu 1,20 EUR. Kādas ir sekas?"
+     },
+     "opts": [
+      {
+       "en": "A shortage at EUR 1.20.",
+       "lv": "Pie cenas 1,20 EUR rodas deficīts."
+      },
+      {
+       "en": "The market can still clear at EUR 1.00.",
+       "lv": "Tirgus līdzsvars joprojām ir iespējams pie 1,00 EUR."
+      },
+      {
+       "en": "A surplus at EUR 1.20.",
+       "lv": "Pie cenas 1,20 EUR rodas pārpalikums."
+      },
+      {
+       "en": "The market must clear at EUR 1.20.",
+       "lv": "Tirgus līdzsvaram jāiestājas pie 1,20 EUR."
+      }
+     ],
+     "a": 1,
+     "why": "A maximum of 1.20 doesn't stop a price of 1.00. Not binding."
+    },
+    {
+     "id": "re-19",
+     "src": "Review D/S Q19",
+     "q": {
+      "en": "Milk's equilibrium price is EUR 1.00. The government sets a price floor of EUR 1.20. What results?",
+      "lv": "Piena līdzsvara cena ir 1,00 EUR. Valdība nosaka minimālo cenu 1,20 EUR. Kādas ir sekas?"
+     },
+     "opts": [
+      {
+       "en": "A surplus, because quantity supplied exceeds quantity demanded.",
+       "lv": "Rodas pārpalikums, jo piedāvātais daudzums pārsniedz pieprasīto."
+      },
+      {
+       "en": "A shortage, because quantity demanded exceeds quantity supplied.",
+       "lv": "Rodas deficīts, jo pieprasītais daudzums pārsniedz piedāvāto."
+      },
+      {
+       "en": "The market still clears at EUR 1.00.",
+       "lv": "Tirgus līdzsvars joprojām iestājas pie 1,00 EUR."
+      },
+      {
+       "en": "A shortage, because quantity supplied exceeds quantity demanded.",
+       "lv": "Rodas deficīts, jo piedāvātais daudzums pārsniedz pieprasīto."
+      }
+     ],
+     "a": 0,
+     "why": "Floor above equilibrium → binding → Qs > Qd → surplus."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Demand → (right)",
+     "b": "P↑ Q↑"
+    },
+    {
+     "f": "Demand ← (left)",
+     "b": "P↓ Q↓"
+    },
+    {
+     "f": "Supply → (right)",
+     "b": "P↓ Q↑"
+    },
+    {
+     "f": "Supply ← (left)",
+     "b": "P↑ Q↓"
+    },
+    {
+     "f": "Binding ceiling (cenu griesti)",
+     "b": "below equilibrium → shortage (deficīts), Qd > Qs"
+    },
+    {
+     "f": "Binding floor (cenu grīda)",
+     "b": "above equilibrium → surplus (pārpalikums), Qs > Qd"
+    },
+    {
+     "f": "How to find equilibrium",
+     "b": "Set Qd = Qs, solve for P, plug P back in for Q"
+    }
+   ]
+  }
+ ]
+}
